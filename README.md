@@ -1,6 +1,6 @@
-# Detection-as-Code Lab
+# Sigma Detection Engineering Lab
 
-[![Detection CI](https://github.com/ghouseali/detection-as-code-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/ghouseali/detection-as-code-lab/actions/workflows/ci.yml)
+[![Detection CI](https://github.com/ghouseali/Sigma-Detection-Engineering-Lab/actions/workflows/ci.yml/badge.svg)](https://github.com/ghouseali/Sigma-Detection-Engineering-Lab/actions/workflows/ci.yml)
 ![Rules](https://img.shields.io/badge/Sigma%20rules-12-blue)
 ![ATT&CK](https://img.shields.io/badge/MITRE%20ATT%26CK-v20-red)
 ![SIEMs](https://img.shields.io/badge/targets-Splunk%20%7C%20Sentinel%20%7C%20Defender%20XDR-informational)
