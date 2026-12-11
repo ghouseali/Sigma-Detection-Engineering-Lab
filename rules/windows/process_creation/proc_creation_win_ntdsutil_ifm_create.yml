@@ -1,0 +1,29 @@
+title: NTDS.dit Extraction via Ntdsutil IFM
+id: 039eae84-4c55-4620-95ce-83d03106ba44
+status: test
+description: |
+  Detects ntdsutil creating an Install From Media (IFM) snapshot. This copies
+  NTDS.dit and the SYSTEM hive, which lets an attacker extract every domain
+  password hash offline.
+references:
+  - https://attack.mitre.org/techniques/T1003/003/
+author: Muhammad Ghouse Ali
+date: 2026-12-11
+tags:
+  - attack.credential-access
+  - attack.t1003.003
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    - Image|endswith: '\ntdsutil.exe'
+    - OriginalFileName: 'ntdsutil.exe'
+  selection_ifm:
+    CommandLine|contains|all:
+      - 'ifm'
+      - 'create'
+  condition: all of selection_*
+falsepositives:
+  - Domain controller promotion using IFM media, which should be a planned change
+level: high

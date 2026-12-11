@@ -1,0 +1,4 @@
+``` Local or Domain Admin Group Enumeration via Net.exe ```
+``` Sigma rule: rules/windows/process_creation/proc_creation_win_net_localgroup_admins_discovery.yml (bc337ebd-d7a6-44c9-a8cb-a32e8801fd81) ```
+``` Level: low ```
+source="WinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=1 Image IN ("*\\net.exe", "*\\net1.exe") OR OriginalFileName IN ("net.exe", "net1.exe") CommandLine IN ("*localgroup administrators*", "*group \"domain admins\"*", "*group \"enterprise admins\"*", "*group \"schema admins\"*") NOT (CommandLine IN ("* /add*", "* /delete*"))

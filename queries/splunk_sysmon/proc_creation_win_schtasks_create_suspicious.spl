@@ -1,0 +1,4 @@
+``` Scheduled Task Created to Run Script Interpreter as SYSTEM ```
+``` Sigma rule: rules/windows/process_creation/proc_creation_win_schtasks_create_suspicious.yml (2c1c2137-99fa-491d-aec0-33a7078aca44) ```
+``` Level: high ```
+source="WinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=1 Image="*\\schtasks.exe" OR OriginalFileName="schtasks.exe" CommandLine="*/create*" CommandLine IN ("*/ru system*", "*/ru \"system\"*", "*/ru nt authority\\system*", "*onlogon*", "*onstart*") CommandLine IN ("*powershell*", "*pwsh*", "*cmd /c*", "*cmd.exe /c*", "*mshta*", "*wscript*", "*cscript*", "*rundll32*", "*regsvr32*")

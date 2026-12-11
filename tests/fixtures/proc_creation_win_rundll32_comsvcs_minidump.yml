@@ -1,0 +1,21 @@
+true_positives:
+  - description: Atomic Red Team T1003.001 test (OTRF dataset command line)
+    event:
+      Image: C:\Windows\System32\rundll32.exe
+      CommandLine: '"C:\Windows\System32\rundll32.exe" C:\windows\System32\comsvcs.dll MiniDump 756 C:\Users\wardog\AppData\Local\Temp\lsass-comsvcs.dmp full'
+      ParentImage: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+  - description: 'Ordinal export #24 with a renamed rundll32 (caught by OriginalFileName)'
+    event:
+      Image: C:\Users\Public\r.exe
+      OriginalFileName: RUNDLL32.EXE
+      CommandLine: 'r.exe comsvcs.dll, #24 620 C:\temp\out.bin full'
+true_negatives:
+  - description: Normal rundll32 control panel applet
+    event:
+      Image: C:\Windows\System32\rundll32.exe
+      OriginalFileName: RUNDLL32.EXE
+      CommandLine: rundll32.exe shell32.dll,Control_RunDLL desk.cpl
+  - description: MiniDump string in a different binary
+    event:
+      Image: C:\Program Files\Debugging Tools\procdump.exe
+      CommandLine: procdump.exe -ma notepad.exe MiniDump.dmp

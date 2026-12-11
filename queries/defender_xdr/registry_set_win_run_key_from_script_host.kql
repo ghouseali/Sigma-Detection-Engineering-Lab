@@ -1,0 +1,5 @@
+// Run Key Persistence Written by Script Interpreter
+// Sigma rule: rules/windows/registry_set/registry_set_win_run_key_from_script_host.yml (6f52082e-f1eb-49f8-81ae-ed62cd90fafb)
+// Level: medium
+DeviceRegistryEvents
+| where RegistryKey contains "\\CurrentVersion\\Run" and (InitiatingProcessFolderPath endswith "\\powershell.exe" or InitiatingProcessFolderPath endswith "\\pwsh.exe" or InitiatingProcessFolderPath endswith "\\wscript.exe" or InitiatingProcessFolderPath endswith "\\cscript.exe" or InitiatingProcessFolderPath endswith "\\mshta.exe" or InitiatingProcessFolderPath endswith "\\rundll32.exe" or InitiatingProcessFolderPath endswith "\\regsvr32.exe" or InitiatingProcessFolderPath endswith "\\cmd.exe" or InitiatingProcessFolderPath endswith "\\reg.exe")

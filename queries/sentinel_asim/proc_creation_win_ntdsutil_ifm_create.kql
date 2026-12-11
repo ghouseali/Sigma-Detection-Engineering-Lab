@@ -1,0 +1,5 @@
+// NTDS.dit Extraction via Ntdsutil IFM
+// Sigma rule: rules/windows/process_creation/proc_creation_win_ntdsutil_ifm_create.yml (039eae84-4c55-4620-95ce-83d03106ba44)
+// Level: high
+imProcessCreate
+| where (TargetProcessName endswith "\\ntdsutil.exe" or TargetProcessFileOriginalName =~ "ntdsutil.exe") and (TargetProcessCommandLine contains "ifm" and TargetProcessCommandLine contains "create")

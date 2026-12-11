@@ -1,0 +1,14 @@
+true_positives:
+  - description: Empire elevated persistence (OTRF dataset command line, truncated)
+    event:
+      Image: C:\Windows\System32\schtasks.exe
+      CommandLine: '"C:\windows\system32\schtasks.exe" /Create /F /RU system /SC ONLOGON /TN MordorElevated /TR "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NonI -W hidden -c \"IEX ([Text.Encoding]::UNICODE.GetString(...))\""'
+true_negatives:
+  - description: User task that opens a document daily
+    event:
+      Image: C:\Windows\System32\schtasks.exe
+      CommandLine: schtasks.exe /create /sc daily /tn "Open report" /tr "C:\Program Files\Office\EXCEL.EXE C:\reports\daily.xlsx"
+  - description: Querying tasks
+    event:
+      Image: C:\Windows\System32\schtasks.exe
+      CommandLine: schtasks.exe /query /fo LIST /v

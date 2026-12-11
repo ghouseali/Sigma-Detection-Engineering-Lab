@@ -1,0 +1,32 @@
+title: Regsvr32 Loading Remote Scriptlet (Squiblydoo)
+id: 571a3893-6dc4-48d9-98e3-192011d7c862
+status: test
+description: |
+  Detects regsvr32.exe loading a COM scriptlet from a URL through scrobj.dll.
+  This bypasses application control and is used by commodity loaders and C2
+  frameworks such as Empire.
+references:
+  - https://attack.mitre.org/techniques/T1218/010/
+  - https://lolbas-project.github.io/lolbas/Binaries/Regsvr32/
+author: Muhammad Ghouse Ali
+date: 2026-12-11
+tags:
+  - attack.stealth
+  - attack.t1218.010
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    - Image|endswith: '\regsvr32.exe'
+    - OriginalFileName: 'REGSVR32.EXE'
+  selection_remote:
+    CommandLine|contains:
+      - '/i:http'
+      - '-i:http'
+      - '/i:ftp'
+      - 'scrobj'
+  condition: all of selection_*
+falsepositives:
+  - None expected
+level: high

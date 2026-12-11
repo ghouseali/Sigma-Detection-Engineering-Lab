@@ -1,0 +1,4 @@
+``` Event Log Cleared or Redirected via Wevtutil ```
+``` Sigma rule: rules/windows/process_creation/proc_creation_win_wevtutil_log_tampering.yml (1504c428-e13f-48b3-b93b-daabb105f52c) ```
+``` Level: high ```
+source="WinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=1 Image="*\\wevtutil.exe" OR OriginalFileName="wevtutil.exe" CommandLine IN ("* cl *", "* clear-log *") OR (CommandLine IN ("* sl *", "* set-log *") CommandLine IN ("*/lfn:*", "*/logfilename:*", "*/e:false*", "*/enabled:false*"))

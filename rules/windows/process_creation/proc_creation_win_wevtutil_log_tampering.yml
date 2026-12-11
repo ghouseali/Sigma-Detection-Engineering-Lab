@@ -1,0 +1,40 @@
+title: Event Log Cleared or Redirected via Wevtutil
+id: 1504c428-e13f-48b3-b93b-daabb105f52c
+status: test
+description: |
+  Detects wevtutil.exe clearing an event log, or changing where a log is
+  written or whether it is enabled. Both are used to destroy or hide evidence.
+references:
+  - https://attack.mitre.org/techniques/T1685/005/
+  - https://attack.mitre.org/techniques/T1685/001/
+author: Muhammad Ghouse Ali
+date: 2026-12-11
+tags:
+  - attack.defense-impairment
+  - attack.t1685.005
+  - attack.t1685.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    - Image|endswith: '\wevtutil.exe'
+    - OriginalFileName: 'wevtutil.exe'
+  selection_clear:
+    CommandLine|contains:
+      - ' cl '
+      - ' clear-log '
+  selection_modify:
+    CommandLine|contains:
+      - ' sl '
+      - ' set-log '
+  selection_modify_flag:
+    CommandLine|contains:
+      - '/lfn:'
+      - '/logfilename:'
+      - '/e:false'
+      - '/enabled:false'
+  condition: selection_img and (selection_clear or (selection_modify and selection_modify_flag))
+falsepositives:
+  - Administrators resizing or relocating logs during maintenance
+level: high

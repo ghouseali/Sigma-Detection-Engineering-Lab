@@ -1,0 +1,5 @@
+// Event Log Cleared or Redirected via Wevtutil
+// Sigma rule: rules/windows/process_creation/proc_creation_win_wevtutil_log_tampering.yml (1504c428-e13f-48b3-b93b-daabb105f52c)
+// Level: high
+imProcessCreate
+| where (TargetProcessName endswith "\\wevtutil.exe" or TargetProcessFileOriginalName =~ "wevtutil.exe") and ((TargetProcessCommandLine contains " cl " or TargetProcessCommandLine contains " clear-log ") or ((TargetProcessCommandLine contains " sl " or TargetProcessCommandLine contains " set-log ") and (TargetProcessCommandLine contains "/lfn:" or TargetProcessCommandLine contains "/logfilename:" or TargetProcessCommandLine contains "/e:false" or TargetProcessCommandLine contains "/enabled:false")))

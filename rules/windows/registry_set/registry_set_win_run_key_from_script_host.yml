@@ -1,0 +1,37 @@
+title: Run Key Persistence Written by Script Interpreter
+id: 6f52082e-f1eb-49f8-81ae-ed62cd90fafb
+status: test
+description: |
+  Detects PowerShell, script hosts or other living-off-the-land binaries
+  writing a value under a Run or RunOnce key. Installers write these keys too,
+  but a script interpreter doing it is a strong persistence signal.
+references:
+  - https://attack.mitre.org/techniques/T1547/001/
+author: Muhammad Ghouse Ali
+date: 2026-12-11
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1547.001
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection_key:
+    # Covers Run, RunOnce, RunOnceEx and RunServices, including WOW6432Node
+    TargetObject|contains: '\CurrentVersion\Run'
+  selection_writer:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+      - '\wscript.exe'
+      - '\cscript.exe'
+      - '\mshta.exe'
+      - '\rundll32.exe'
+      - '\regsvr32.exe'
+      - '\cmd.exe'
+      - '\reg.exe'
+  condition: all of selection_*
+falsepositives:
+  - Administrative login scripts that configure Run keys with PowerShell
+level: medium

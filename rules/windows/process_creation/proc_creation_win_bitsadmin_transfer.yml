@@ -1,0 +1,39 @@
+title: File Download via Bitsadmin Transfer
+id: 1c880780-cda7-48e8-8ef9-c7e9050b326e
+status: test
+description: |
+  Detects bitsadmin.exe downloading a file over HTTP(S) with /transfer or
+  /addfile. BITS jobs are abused to fetch payloads and to persist because
+  they survive reboots and blend in with Windows Update traffic.
+references:
+  - https://attack.mitre.org/techniques/T1197/
+  - https://attack.mitre.org/techniques/T1105/
+author: Muhammad Ghouse Ali
+date: 2026-12-11
+tags:
+  - attack.stealth
+  - attack.persistence
+  - attack.command-and-control
+  - attack.t1197
+  - attack.t1105
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    - Image|endswith: '\bitsadmin.exe'
+    - OriginalFileName: 'bitsadmin.exe'
+  selection_cmd:
+    CommandLine|contains:
+      - ' /transfer '
+      - ' /addfile '
+      - ' /create '
+  selection_url:
+    CommandLine|contains:
+      - 'http://'
+      - 'https://'
+      - 'ftp://'
+  condition: all of selection_*
+falsepositives:
+  - Software deployment scripts that still use bitsadmin
+level: medium

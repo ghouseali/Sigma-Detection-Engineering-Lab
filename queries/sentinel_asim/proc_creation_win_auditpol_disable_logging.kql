@@ -1,0 +1,5 @@
+// Audit Policy Disabled or Cleared via Auditpol
+// Sigma rule: rules/windows/process_creation/proc_creation_win_auditpol_disable_logging.yml (8e24bc59-ff23-4085-8e28-21c75d9f9b1c)
+// Level: high
+imProcessCreate
+| where (TargetProcessName endswith "\\auditpol.exe" or TargetProcessFileOriginalName =~ "AUDITPOL.EXE") and (TargetProcessCommandLine contains ":disable" or TargetProcessCommandLine contains "/clear" or TargetProcessCommandLine contains "/remove")

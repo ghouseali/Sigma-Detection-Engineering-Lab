@@ -1,0 +1,5 @@
+// Registry Hive Copy via Esentutl
+// Sigma rule: rules/windows/process_creation/proc_creation_win_esentutl_sam_copy.yml (5ab64f2c-fe56-4278-bc92-f99f337b9beb)
+// Level: high
+imProcessCreate
+| where (TargetProcessName endswith "\\esentutl.exe" or TargetProcessFileOriginalName =~ "esentutl.exe") and TargetProcessCommandLine contains "/y" and (TargetProcessCommandLine contains "\\config\\SAM" or TargetProcessCommandLine contains "/config/SAM" or TargetProcessCommandLine contains "\\config\\SYSTEM" or TargetProcessCommandLine contains "/config/SYSTEM" or TargetProcessCommandLine contains "\\config\\SECURITY" or TargetProcessCommandLine contains "/config/SECURITY" or TargetProcessCommandLine contains "ntds.dit")

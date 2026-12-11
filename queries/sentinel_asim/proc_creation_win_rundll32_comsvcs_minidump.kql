@@ -1,0 +1,5 @@
+// LSASS Memory Dump via Comsvcs.dll MiniDump
+// Sigma rule: rules/windows/process_creation/proc_creation_win_rundll32_comsvcs_minidump.yml (db4dd5d5-0bcf-4339-99f9-f0cc645c8a12)
+// Level: critical
+imProcessCreate
+| where (TargetProcessName endswith "\\rundll32.exe" or TargetProcessFileOriginalName =~ "RUNDLL32.EXE") and TargetProcessCommandLine contains "comsvcs" and (TargetProcessCommandLine contains "MiniDump" or TargetProcessCommandLine contains "#24")

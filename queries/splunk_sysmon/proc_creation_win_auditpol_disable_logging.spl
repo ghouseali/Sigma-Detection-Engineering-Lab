@@ -1,0 +1,4 @@
+``` Audit Policy Disabled or Cleared via Auditpol ```
+``` Sigma rule: rules/windows/process_creation/proc_creation_win_auditpol_disable_logging.yml (8e24bc59-ff23-4085-8e28-21c75d9f9b1c) ```
+``` Level: high ```
+source="WinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=1 Image="*\\auditpol.exe" OR OriginalFileName="AUDITPOL.EXE" CommandLine IN ("*:disable*", "*/clear*", "*/remove*")

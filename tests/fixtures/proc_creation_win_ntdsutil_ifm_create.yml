@@ -1,0 +1,14 @@
+true_positives:
+  - description: Atomic Red Team T1003.003 (OTRF dataset command line)
+    event:
+      Image: C:\Windows\System32\ntdsutil.exe
+      CommandLine: ntdsutil  "ac i ntds" "ifm" "create full C:\Windows\Temp\ntds_T1003" q q
+true_negatives:
+  - description: Routine metadata cleanup
+    event:
+      Image: C:\Windows\System32\ntdsutil.exe
+      CommandLine: ntdsutil "metadata cleanup" "connections" q q
+  - description: Unrelated process mentioning ifm
+    event:
+      Image: C:\Windows\System32\notepad.exe
+      CommandLine: notepad.exe C:\notes\ifm create plan.txt

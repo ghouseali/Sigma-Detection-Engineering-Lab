@@ -1,0 +1,18 @@
+true_positives:
+  - description: Disable success auditing for a category (OTRF dataset command line)
+    event:
+      Image: C:\Windows\System32\auditpol.exe
+      CommandLine: auditpol.exe /set /category:"Account Logon" /success:disable
+  - description: Clear the whole audit policy (OTRF dataset command line)
+    event:
+      Image: C:\Windows\System32\auditpol.exe
+      CommandLine: auditpol.exe /clear /y
+true_negatives:
+  - description: Reading the current policy
+    event:
+      Image: C:\Windows\System32\auditpol.exe
+      CommandLine: auditpol.exe /get /category:*
+  - description: Enabling more auditing
+    event:
+      Image: C:\Windows\System32\auditpol.exe
+      CommandLine: auditpol.exe /set /subcategory:"Process Creation" /success:enable

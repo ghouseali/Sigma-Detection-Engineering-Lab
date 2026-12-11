@@ -1,0 +1,30 @@
+title: Audit Policy Disabled or Cleared via Auditpol
+id: 8e24bc59-ff23-4085-8e28-21c75d9f9b1c
+status: test
+description: |
+  Detects auditpol.exe disabling success or failure auditing, clearing the
+  audit policy or removing per-user policy. Attackers do this to blind the SOC
+  before running noisy actions.
+references:
+  - https://attack.mitre.org/techniques/T1685/001/
+author: Muhammad Ghouse Ali
+date: 2026-12-11
+tags:
+  - attack.defense-impairment
+  - attack.t1685.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    - Image|endswith: '\auditpol.exe'
+    - OriginalFileName: 'AUDITPOL.EXE'
+  selection_disable:
+    CommandLine|contains:
+      - ':disable'
+      - '/clear'
+      - '/remove'
+  condition: all of selection_*
+falsepositives:
+  - Administrators tuning audit policy during a planned change
+level: high

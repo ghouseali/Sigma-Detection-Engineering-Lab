@@ -1,0 +1,5 @@
+// Regsvr32 Loading Remote Scriptlet (Squiblydoo)
+// Sigma rule: rules/windows/process_creation/proc_creation_win_regsvr32_remote_sct.yml (571a3893-6dc4-48d9-98e3-192011d7c862)
+// Level: high
+imProcessCreate
+| where (TargetProcessName endswith "\\regsvr32.exe" or TargetProcessFileOriginalName =~ "REGSVR32.EXE") and (TargetProcessCommandLine contains "/i:http" or TargetProcessCommandLine contains "-i:http" or TargetProcessCommandLine contains "/i:ftp" or TargetProcessCommandLine contains "scrobj")

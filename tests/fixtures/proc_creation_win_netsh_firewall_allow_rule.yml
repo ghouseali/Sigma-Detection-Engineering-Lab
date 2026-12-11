@@ -1,0 +1,18 @@
+true_positives:
+  - description: Atomic Red Team T1562.004 (OTRF dataset command line)
+    event:
+      Image: C:\Windows\System32\netsh.exe
+      CommandLine: netsh  advfirewall firewall add rule name="atomic testing" action=allow dir=in protocol=TCP localport=450
+  - description: Legacy portopening syntax
+    event:
+      Image: C:\Windows\System32\netsh.exe
+      CommandLine: netsh firewall add portopening TCP 3389 RDP
+true_negatives:
+  - description: Deleting the rule again (OTRF dataset command line)
+    event:
+      Image: C:\Windows\System32\netsh.exe
+      CommandLine: netsh  advfirewall firewall delete rule name="atomic testing" protocol=TCP localport=450
+  - description: Outbound allow rule
+    event:
+      Image: C:\Windows\System32\netsh.exe
+      CommandLine: netsh advfirewall firewall add rule name="agent" action=allow dir=out program="C:\agent.exe"

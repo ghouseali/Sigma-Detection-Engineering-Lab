@@ -1,0 +1,18 @@
+true_positives:
+  - description: Security log redirected to a new file (OTRF dataset command line)
+    event:
+      Image: C:\Windows\System32\wevtutil.exe
+      CommandLine: wevtutil  set-log Security /logfilename:"C:\Windows\System32\winevt\Not-Important-Log.evtx"
+  - description: Security log cleared
+    event:
+      Image: C:\Windows\System32\wevtutil.exe
+      CommandLine: wevtutil.exe cl Security
+true_negatives:
+  - description: Reading log configuration (OTRF dataset command line)
+    event:
+      Image: C:\Windows\System32\wevtutil.exe
+      CommandLine: wevtutil  get-log Security
+  - description: Increasing maximum log size only
+    event:
+      Image: C:\Windows\System32\wevtutil.exe
+      CommandLine: wevtutil.exe sl Security /ms:1073741824

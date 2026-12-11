@@ -1,0 +1,18 @@
+true_positives:
+  - description: Empire shell net localgroup (OTRF dataset command line)
+    event:
+      Image: C:\Windows\System32\net.exe
+      CommandLine: '"C:\windows\system32\net.exe" localgroup Administrators'
+  - description: Domain admins enumeration through net1
+    event:
+      Image: C:\Windows\System32\net1.exe
+      CommandLine: C:\windows\system32\net1 group "Domain Admins" /domain
+true_negatives:
+  - description: Adding a user to the group (covered by a separate account-change rule)
+    event:
+      Image: C:\Windows\System32\net.exe
+      CommandLine: net localgroup administrators helpdesk /add
+  - description: Mapping a drive
+    event:
+      Image: C:\Windows\System32\net.exe
+      CommandLine: 'net use Z: \\fileserver\share'

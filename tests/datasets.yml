@@ -1,0 +1,41 @@
+# Public attack recordings from OTRF Security-Datasets (MIT licence):
+# https://github.com/OTRF/Security-Datasets
+# Each rule must fire at least `min_hits` times on its own dataset.
+base_url: https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows
+rules:
+  proc_creation_win_rundll32_comsvcs_minidump:
+    dataset: credential_access/host/psh_lsass_memory_dump_comsvcs.zip
+    min_hits: 1
+  proc_creation_win_ntdsutil_ifm_create:
+    dataset: credential_access/host/cmd_dumping_ntds_dit_file_ntdsutil.zip
+    min_hits: 1
+  proc_creation_win_esentutl_sam_copy:
+    dataset: credential_access/host/cmd_sam_copy_esentutl.zip
+    min_hits: 1
+  proc_creation_win_mshta_inline_script:
+    dataset: defense_evasion/host/cmd_mshta_vbscript_execute_psh.zip
+    min_hits: 1
+  proc_creation_win_bitsadmin_transfer:
+    dataset: defense_evasion/host/cmd_bitsadmin_download_psh_script.zip
+    min_hits: 1
+  proc_creation_win_auditpol_disable_logging:
+    dataset: defense_evasion/host/auditpol_system_user_auditpolicy_modification.zip
+    min_hits: 1
+  proc_creation_win_netsh_firewall_allow_rule:
+    dataset: defense_evasion/host/cmd_netsh_fw_mod_open_ports.zip
+    min_hits: 1
+  proc_creation_win_schtasks_create_suspicious:
+    dataset: persistence/host/empire_schtasks_creation_execution_elevated_user.zip
+    min_hits: 1
+  proc_creation_win_net_localgroup_admins_discovery:
+    dataset: discovery/host/empire_shell_net_localgroup_administrators.zip
+    min_hits: 1
+  proc_creation_win_regsvr32_remote_sct:
+    dataset: defense_evasion/host/empire_launcher_sct_regsvr32.zip
+    min_hits: 1
+  proc_creation_win_wevtutil_log_tampering:
+    dataset: defense_evasion/host/cmd_wevtutil_modify_security_eventlog_path.zip
+    min_hits: 1
+  registry_set_win_run_key_from_script_host:
+    dataset: persistence/host/empire_persistence_registry_modification_run_keys_standard_user.zip
+    min_hits: 1

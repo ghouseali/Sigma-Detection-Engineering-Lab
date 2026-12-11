@@ -1,0 +1,4 @@
+``` Run Key Persistence Written by Script Interpreter ```
+``` Sigma rule: rules/windows/registry_set/registry_set_win_run_key_from_script_host.yml (6f52082e-f1eb-49f8-81ae-ed62cd90fafb) ```
+``` Level: medium ```
+source="WinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=13 TargetObject="*\\CurrentVersion\\Run*" Image IN ("*\\powershell.exe", "*\\pwsh.exe", "*\\wscript.exe", "*\\cscript.exe", "*\\mshta.exe", "*\\rundll32.exe", "*\\regsvr32.exe", "*\\cmd.exe", "*\\reg.exe")

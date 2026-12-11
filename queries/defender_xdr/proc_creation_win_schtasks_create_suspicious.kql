@@ -1,0 +1,5 @@
+// Scheduled Task Created to Run Script Interpreter as SYSTEM
+// Sigma rule: rules/windows/process_creation/proc_creation_win_schtasks_create_suspicious.yml (2c1c2137-99fa-491d-aec0-33a7078aca44)
+// Level: high
+DeviceProcessEvents
+| where (FolderPath endswith "\\schtasks.exe" or ProcessVersionInfoOriginalFileName =~ "schtasks.exe") and ProcessCommandLine contains "/create" and (ProcessCommandLine contains "/ru system" or ProcessCommandLine contains "/ru \"system\"" or ProcessCommandLine contains "/ru nt authority\\system" or ProcessCommandLine contains "onlogon" or ProcessCommandLine contains "onstart") and (ProcessCommandLine contains "powershell" or ProcessCommandLine contains "pwsh" or ProcessCommandLine contains "cmd /c" or ProcessCommandLine contains "cmd.exe /c" or ProcessCommandLine contains "mshta" or ProcessCommandLine contains "wscript" or ProcessCommandLine contains "cscript" or ProcessCommandLine contains "rundll32" or ProcessCommandLine contains "regsvr32")

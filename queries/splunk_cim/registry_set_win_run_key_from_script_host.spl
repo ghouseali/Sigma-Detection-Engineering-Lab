@@ -1,0 +1,4 @@
+``` Run Key Persistence Written by Script Interpreter ```
+``` Sigma rule: rules/windows/registry_set/registry_set_win_run_key_from_script_host.yml (6f52082e-f1eb-49f8-81ae-ed62cd90fafb) ```
+``` Level: medium ```
+| tstats summariesonly=false allow_old_summaries=true fillnull_value="null" count min(_time) as firstTime max(_time) as lastTime from datamodel=Endpoint.Registry where Registry.registry_key_name="*\\CurrentVersion\\Run*" Registry.process_path IN ("*\\powershell.exe", "*\\pwsh.exe", "*\\wscript.exe", "*\\cscript.exe", "*\\mshta.exe", "*\\rundll32.exe", "*\\regsvr32.exe", "*\\cmd.exe", "*\\reg.exe") by Registry.dest Registry.registry_value_data Registry.action Registry.process_path Registry.process_guid Registry.process_id Registry.registry_key_name | `drop_dm_object_name(Registry)` | convert timeformat="%Y-%m-%dT%H:%M:%S" ctime(firstTime) | convert timeformat="%Y-%m-%dT%H:%M:%S" ctime(lastTime)

@@ -1,0 +1,38 @@
+title: Registry Hive Copy via Esentutl
+id: 5ab64f2c-fe56-4278-bc92-f99f337b9beb
+status: test
+description: |
+  Detects esentutl.exe copying the SAM, SYSTEM, SECURITY or NTDS.dit files,
+  often through a volume shadow copy (/vss). This bypasses file locks so the
+  credential stores can be read offline.
+references:
+  - https://attack.mitre.org/techniques/T1003/002/
+  - https://lolbas-project.github.io/lolbas/Binaries/Esentutl/
+author: Muhammad Ghouse Ali
+date: 2026-12-11
+tags:
+  - attack.credential-access
+  - attack.t1003.002
+  - attack.t1003.003
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    - Image|endswith: '\esentutl.exe'
+    - OriginalFileName: 'esentutl.exe'
+  selection_copy:
+    CommandLine|contains: '/y'
+  selection_target:
+    CommandLine|contains:
+      - '\config\SAM'
+      - '/config/SAM'
+      - '\config\SYSTEM'
+      - '/config/SYSTEM'
+      - '\config\SECURITY'
+      - '/config/SECURITY'
+      - 'ntds.dit'
+  condition: all of selection_*
+falsepositives:
+  - Backup software that uses esentutl, which should be rare
+level: high

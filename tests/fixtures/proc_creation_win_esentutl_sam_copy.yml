@@ -1,0 +1,14 @@
+true_positives:
+  - description: Atomic Red Team T1003.002 SAM copy through VSS (OTRF dataset command line)
+    event:
+      Image: C:\Windows\System32\esentutl.exe
+      CommandLine: esentutl.exe  /y /vss C:\windows/system32/config/SAM /d C:\ProgramData\SAM
+  - description: NTDS.dit copy
+    event:
+      Image: C:\Windows\System32\esentutl.exe
+      CommandLine: esentutl.exe /y /vss C:\Windows\NTDS\ntds.dit /d C:\Temp\n.dit
+true_negatives:
+  - description: Database integrity check on a Windows Update store
+    event:
+      Image: C:\Windows\System32\esentutl.exe
+      CommandLine: esentutl.exe /g C:\Windows\SoftwareDistribution\DataStore\DataStore.edb

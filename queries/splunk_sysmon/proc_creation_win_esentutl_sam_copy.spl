@@ -1,0 +1,4 @@
+``` Registry Hive Copy via Esentutl ```
+``` Sigma rule: rules/windows/process_creation/proc_creation_win_esentutl_sam_copy.yml (5ab64f2c-fe56-4278-bc92-f99f337b9beb) ```
+``` Level: high ```
+source="WinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=1 Image="*\\esentutl.exe" OR OriginalFileName="esentutl.exe" CommandLine="*/y*" CommandLine IN ("*\\config\\SAM*", "*/config/SAM*", "*\\config\\SYSTEM*", "*/config/SYSTEM*", "*\\config\\SECURITY*", "*/config/SECURITY*", "*ntds.dit*")

@@ -1,0 +1,4 @@
+``` Regsvr32 Loading Remote Scriptlet (Squiblydoo) ```
+``` Sigma rule: rules/windows/process_creation/proc_creation_win_regsvr32_remote_sct.yml (571a3893-6dc4-48d9-98e3-192011d7c862) ```
+``` Level: high ```
+source="WinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=1 Image="*\\regsvr32.exe" OR OriginalFileName="REGSVR32.EXE" CommandLine IN ("*/i:http*", "*-i:http*", "*/i:ftp*", "*scrobj*")

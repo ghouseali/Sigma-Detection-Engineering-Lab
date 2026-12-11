@@ -1,0 +1,4 @@
+``` Inbound Firewall Allow Rule Added via Netsh ```
+``` Sigma rule: rules/windows/process_creation/proc_creation_win_netsh_firewall_allow_rule.yml (f84f4de4-312c-4506-bd8d-d383197f2b4b) ```
+``` Level: medium ```
+source="WinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=1 Image="*\\netsh.exe" OR OriginalFileName="netsh.exe" CommandLine="*firewall*" CommandLine="*add*" CommandLine IN ("*action=allow*", "*mode=enable*", "*portopening*") NOT CommandLine="*dir=out*"

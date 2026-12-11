@@ -1,0 +1,77 @@
+name: Detection CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Weekly re-run catches upstream changes, e.g. ATT&CK revoking a technique we tag.
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  validate:
+    name: Lint and validate rules
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: sigma check (all pySigma validators)
+        run: sigma check --fail-on-issues rules/
+      - name: House-style and ATT&CK checks
+        run: python scripts/validate.py
+      - name: Committed SIEM queries are up to date
+        run: python scripts/convert.py --check
+      - name: Committed ATT&CK coverage is up to date
+        run: python scripts/coverage.py --check
+      - uses: actions/upload-artifact@v7
+        with:
+          name: siem-queries
+          path: queries/
+
+  unit-tests:
+    name: Unit tests (true and false positives)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -m "not dataset" --junitxml=unit-results.xml
+
+  dataset-replay:
+    name: Replay public attack datasets
+    runs-on: ubuntu-latest
+    needs: validate
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/cache@v6
+        with:
+          path: .cache/datasets
+          key: otrf-${{ hashFiles('tests/datasets.yml') }}
+      - name: Each rule fires on its attack recording
+        run: python -m pytest -m dataset
+      - name: Cross-noise report
+        if: always()
+        run: python scripts/replay_report.py >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,5 @@
+// Mshta Executing Inline VBScript or JavaScript
+// Sigma rule: rules/windows/process_creation/proc_creation_win_mshta_inline_script.yml (1af1af83-25e6-4e97-9bc1-0b66a6daf3e4)
+// Level: high
+DeviceProcessEvents
+| where (FolderPath endswith "\\mshta.exe" or ProcessVersionInfoOriginalFileName =~ "MSHTA.EXE") and (ProcessCommandLine contains "vbscript:" or ProcessCommandLine contains "javascript:" or ProcessCommandLine contains "about:<script")

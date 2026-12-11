@@ -1,0 +1,15 @@
+true_positives:
+  - description: Empire Run key persistence (OTRF dataset event)
+    event:
+      Image: C:\windows\System32\WindowsPowerShell\v1.0\powershell.exe
+      TargetObject: HKU\S-1-5-21-3125456671-949036322-3048627137-1104\Software\Microsoft\Windows\CurrentVersion\Run\Updater
+      Details: '"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -NonI -W hidden -c "IEX ..."'
+true_negatives:
+  - description: Vendor updater setting its own Run value
+    event:
+      Image: C:\Program Files\Vendor\updater.exe
+      TargetObject: HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run\VendorUpdate
+  - description: PowerShell writing proxy settings, not a Run key
+    event:
+      Image: C:\windows\System32\WindowsPowerShell\v1.0\powershell.exe
+      TargetObject: HKU\S-1-5-21-1\Software\Microsoft\Windows\CurrentVersion\Internet Settings\Connections\DefaultConnectionSettings

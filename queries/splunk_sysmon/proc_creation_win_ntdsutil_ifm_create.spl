@@ -1,0 +1,4 @@
+``` NTDS.dit Extraction via Ntdsutil IFM ```
+``` Sigma rule: rules/windows/process_creation/proc_creation_win_ntdsutil_ifm_create.yml (039eae84-4c55-4620-95ce-83d03106ba44) ```
+``` Level: high ```
+source="WinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=1 Image="*\\ntdsutil.exe" OR OriginalFileName="ntdsutil.exe" CommandLine="*ifm*" CommandLine="*create*"

@@ -1,0 +1,5 @@
+// File Download via Bitsadmin Transfer
+// Sigma rule: rules/windows/process_creation/proc_creation_win_bitsadmin_transfer.yml (1c880780-cda7-48e8-8ef9-c7e9050b326e)
+// Level: medium
+DeviceProcessEvents
+| where (FolderPath endswith "\\bitsadmin.exe" or ProcessVersionInfoOriginalFileName =~ "bitsadmin.exe") and (ProcessCommandLine contains " /transfer " or ProcessCommandLine contains " /addfile " or ProcessCommandLine contains " /create ") and (ProcessCommandLine contains "http://" or ProcessCommandLine contains "https://" or ProcessCommandLine contains "ftp://")

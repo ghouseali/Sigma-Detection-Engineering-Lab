@@ -1,0 +1,5 @@
+// Run Key Persistence Written by Script Interpreter
+// Sigma rule: rules/windows/registry_set/registry_set_win_run_key_from_script_host.yml (6f52082e-f1eb-49f8-81ae-ed62cd90fafb)
+// Level: medium
+imRegistry
+| where RegistryKey contains "\\CurrentVersion\\Run" and (ActingProcessName endswith "\\powershell.exe" or ActingProcessName endswith "\\pwsh.exe" or ActingProcessName endswith "\\wscript.exe" or ActingProcessName endswith "\\cscript.exe" or ActingProcessName endswith "\\mshta.exe" or ActingProcessName endswith "\\rundll32.exe" or ActingProcessName endswith "\\regsvr32.exe" or ActingProcessName endswith "\\cmd.exe" or ActingProcessName endswith "\\reg.exe")

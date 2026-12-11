@@ -1,0 +1,5 @@
+// Local or Domain Admin Group Enumeration via Net.exe
+// Sigma rule: rules/windows/process_creation/proc_creation_win_net_localgroup_admins_discovery.yml (bc337ebd-d7a6-44c9-a8cb-a32e8801fd81)
+// Level: low
+imProcessCreate
+| where (((TargetProcessName endswith "\\net.exe" or TargetProcessName endswith "\\net1.exe") or (TargetProcessFileOriginalName in~ ("net.exe", "net1.exe"))) and (TargetProcessCommandLine contains "localgroup administrators" or TargetProcessCommandLine contains "group \"domain admins\"" or TargetProcessCommandLine contains "group \"enterprise admins\"" or TargetProcessCommandLine contains "group \"schema admins\"")) and (not((TargetProcessCommandLine contains " /add" or TargetProcessCommandLine contains " /delete")))

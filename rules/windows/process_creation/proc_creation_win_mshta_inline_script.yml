@@ -1,0 +1,31 @@
+title: Mshta Executing Inline VBScript or JavaScript
+id: 1af1af83-25e6-4e97-9bc1-0b66a6daf3e4
+status: test
+description: |
+  Detects mshta.exe running inline VBScript or JavaScript from the command line
+  instead of opening an .hta file. This proxy-execution technique is common in
+  phishing payloads and initial access loaders.
+references:
+  - https://attack.mitre.org/techniques/T1218/005/
+  - https://lolbas-project.github.io/lolbas/Binaries/Mshta/
+author: Muhammad Ghouse Ali
+date: 2026-12-11
+tags:
+  - attack.stealth
+  - attack.t1218.005
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    - Image|endswith: '\mshta.exe'
+    - OriginalFileName: 'MSHTA.EXE'
+  selection_inline:
+    CommandLine|contains:
+      - 'vbscript:'
+      - 'javascript:'
+      - 'about:<script'
+  condition: all of selection_*
+falsepositives:
+  - Legacy line-of-business tools that launch inline HTA scripts
+level: high

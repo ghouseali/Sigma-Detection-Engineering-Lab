@@ -1,0 +1,41 @@
+title: Local or Domain Admin Group Enumeration via Net.exe
+id: bc337ebd-d7a6-44c9-a8cb-a32e8801fd81
+status: test
+description: |
+  Detects net.exe or net1.exe listing members of the local Administrators group
+  or privileged domain groups. This is early discovery that usually follows a
+  new foothold.
+references:
+  - https://attack.mitre.org/techniques/T1069/001/
+  - https://attack.mitre.org/techniques/T1069/002/
+author: Muhammad Ghouse Ali
+date: 2026-12-11
+tags:
+  - attack.discovery
+  - attack.t1069.001
+  - attack.t1069.002
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    - Image|endswith:
+        - '\net.exe'
+        - '\net1.exe'
+    - OriginalFileName:
+        - 'net.exe'
+        - 'net1.exe'
+  selection_group:
+    CommandLine|contains:
+      - 'localgroup administrators'
+      - 'group "domain admins"'
+      - 'group "enterprise admins"'
+      - 'group "schema admins"'
+  filter_change:
+    CommandLine|contains:
+      - ' /add'
+      - ' /delete'
+  condition: all of selection_* and not filter_change
+falsepositives:
+  - IT staff and inventory scripts checking group membership
+level: low
